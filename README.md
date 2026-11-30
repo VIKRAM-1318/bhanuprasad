@@ -32,6 +32,35 @@ folder with any static file server.
   `prefers-reduced-motion` support (animations and reveal effects disabled),
   alt text on the profile photo, and semantic landmarks.
 
+## Architecture & Visual Layout
+
+```mermaid
+flowchart LR
+    A["index.html\n(Semantic Sections + Form)"] --> B["styles.css\n(Responsive Grid & Orbit Ring)"]
+    A --> C["portfolio.js\n(IntersectionObserver + Validation)"]
+    C --> D["Animated Counters & Reveals\n(prefers-reduced-motion aware)"]
+    C --> E["Contact Form Gate\n(mailto: URI Builder)"]
+```
+
+### Desktop Layout Wireframe
+
+```text
++-------------------------------------------------------------------------+
+| BhanuPrasad0999 [Data Analyst]   About  Exp  Projects  Skills  Edu  Contact |
++-------------------------------------------------------------------------+
+| ASPIRING DATA ANALYST                  | +---------------------------+  |
+| Balagondla Bhanu Prasad                | |   [2:3 Profile Photo]     |  |
+| [Python] [SQL] [Power BI] [Tableau]    | |   Objective summary...    |  |
+| [View Projects]  [Hire Me]             | +---------------------------+  |
++-------------------------------------------------------------------------+
+| [ 100k+ Rows ]   [ 10k+ SQL ]   [ 13.59M Revenue ]   [ 2026 Intern ]    |
++-------------------------------------------------------------------------+
+| Projects: [Sales Insights]  [Olist E-Commerce]  [Smart Attendance]      |
+| Skills:   (( (  Data Analyst Core  ) ))  + Technology Legend            |
+| Contact:  Direct Links  |  [Name / Email / Message -> mailto: Submit]   |
++-------------------------------------------------------------------------+
+```
+
 ## Technology Stack
 
 - HTML5 — `index.html`
