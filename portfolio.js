@@ -7,6 +7,23 @@
     yearNode.textContent = String(new Date().getFullYear());
   }
 
+  // Profile photo fallback without an inline onerror handler: if the image
+  // fails to load (or already failed before this deferred script ran),
+  // hide it and show the text fallback in the frame.
+  var profilePhoto = document.querySelector(".profile-photo");
+  if (profilePhoto) {
+    var hidePhoto = function () {
+      profilePhoto.style.display = "none";
+      if (profilePhoto.parentElement) {
+        profilePhoto.parentElement.classList.add("no-photo");
+      }
+    };
+    profilePhoto.addEventListener("error", hidePhoto);
+    if (profilePhoto.complete && profilePhoto.naturalWidth === 0) {
+      hidePhoto();
+    }
+  }
+
   var revealNodes = document.querySelectorAll("[data-reveal]");
   function revealAll() {
     revealNodes.forEach(function (node) {
